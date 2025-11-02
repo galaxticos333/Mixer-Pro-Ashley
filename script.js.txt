@@ -1,0 +1,53 @@
+class AshleyMixer {
+    constructor() {
+        this.channels = [];
+        this.isPlaying = false;
+        this.initializeMixer();
+    }
+
+    initializeMixer() {
+        this.createChannels();
+        this.setupEventListeners();
+        this.startVUMeter();
+    }
+
+    createChannels() {
+        const container = document.getElementById('channelsContainer');
+        for (let i = 0; i < 4; i++) {
+            const channel = document.createElement('div');
+            channel.className = 'channel-strip';
+            channel.innerHTML = `
+                <div>Channel ${i + 1}</div>
+                <input type="range" class="volume-fader" min="0" max="100" value="80">
+                <button class="mute-btn">MUTE</button>
+            `;
+            container.appendChild(channel);
+        }
+    }
+
+    setupEventListeners() {
+        document.getElementById('playBtn').addEventListener('click', () => this.playAll());
+        document.getElementById('stopBtn').addEventListener('click', () => this.stopAll());
+    }
+
+    playAll() {
+        this.isPlaying = true;
+        console.log('Playing all channels');
+    }
+
+    stopAll() {
+        this.isPlaying = false;
+        console.log('Stopping all channels');
+    }
+
+    startVUMeter() {
+        setInterval(() => {
+            const level = this.isPlaying ? Math.random() * 100 : 0;
+            document.getElementById('masterVuLevel').style.height = level + '%';
+        }, 100);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    new AshleyMixer();
+});

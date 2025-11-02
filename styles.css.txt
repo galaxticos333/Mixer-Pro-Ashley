@@ -1,0 +1,73 @@
+body {
+    margin: 0;
+    padding: 0;
+    background: #0D0D0D;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.mixer-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.mixer-header {
+    background: #1A1A1A;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand-name {
+    color: #00A8FF;
+    margin: 0;
+}
+
+.master-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.master-vu-meter {
+    width: 20px;
+    height: 80px;
+    background: #333;
+    position: relative;
+}
+
+.master-vu-level {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: #00FF88;
+    height: 50%;
+}
+
+.channels-container {
+    flex: 1;
+    display: flex;
+    padding: 20px;
+    gap: 15px;
+    overflow-x: auto;
+}
+
+.transport-controls {
+    background: #1A1A1A;
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.transport-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.play-btn { background: #00FF88; }
+.stop-btn { background: #FF4757; color: white; }
+.reset-btn { background: #FFD700; }
